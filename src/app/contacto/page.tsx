@@ -1,5 +1,5 @@
-export function Contacto(){
+export default function Contacto() {
     return (
-        <p>hola</p>
+        <p className="bg-black">hola</p>
     );
 }
