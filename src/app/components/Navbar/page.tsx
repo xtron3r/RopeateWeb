@@ -85,7 +85,7 @@ export default function Navbar() {
     return (
         <nav className="flex items-center justify-between bg-black py-3 px-6">
             <div>
-                <Image src={"logo.webp"} alt="FotoLogo" className="w-24"/>
+                <Image src={"/logo.webp"} width={500} height={500} alt="FotoLogo" className="w-24"/>
             </div>
             <ul className="lg:flex md:flex sm:flex hidden gap-8 text-white text-lg">
                 <li>
@@ -156,7 +156,7 @@ export default function Navbar() {
                                 </button>
                             </div>
                             <div className="absolute top-2 left-2 p-2 bg-black rounded-xl">
-                                <Image src={"logo.webp"} alt="FotoLogo" className="w-20"/>
+                                <Image src={"/logo.webp"} width={500} height={500} alt="FotoLogo" className="w-20"/>
                             </div>
                             <p className="text-black text-xl">Carrito</p>
                         </div>
@@ -210,7 +210,7 @@ export default function Navbar() {
                                 </button>
                             </div>
                             <div className="absolute top-2 left-2 p-2 bg-black rounded-xl">
-                            <Image src={"logo.webp"} alt="FotoLogo" className="w-20"/>
+                            <Image src={"/logo.webp"} width={500} height={500} alt="FotoLogo" className="w-20"/>
                             </div>
                             <p className="text-black text-xl">Carrito</p>
                         </div>
@@ -255,7 +255,7 @@ export default function Navbar() {
                             </button>
                         </div>
                         <div className="absolute top-2 left-2 p-2 bg-black rounded-xl">
-                            <Image src={"logo.webp"} alt="FotoLogo" className="w-20"/>
+                            <Image src={"/logo.webp"} width={500} height={500}  alt="FotoLogo" className="w-20"/>
                         </div>
                         
                         <ul className="flex flex-col gap-4 text-black text-lg p-4 mt-20">
@@ -272,7 +272,7 @@ export default function Navbar() {
                                 <Link href="/nosotros">Nosotros</Link>
                             </li>
                         </ul>
-                        <ul className="flex flex-col items-center gap-4 text-black text-lg p-4 mt-28">
+                        <ul className="flex flex-col items-center gap-4 text-black text-lg p-4 mt-8">
                             <li className="bg-black rounded-2xl text-white p-2 w-full">
                                 <p>Redes Sociales</p>
                             </li>
