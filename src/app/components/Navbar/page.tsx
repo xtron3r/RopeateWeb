@@ -12,6 +12,7 @@ import Link from 'next/link'
 import { useState, useRef, useEffect } from "react";
 import dayjs from "dayjs";
 import {Popover, PopoverButton, PopoverPanel} from '@headlessui/react'
+import Image from "next/image";
 
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -27,7 +28,7 @@ export default function Navbar() {
         { name: 'X (Ex Twitter)', description: 'Siguenos en twitter', href: '#', icon: FaXTwitter },
     ]
 
-    const Carrito = [
+    /* const Carrito = [
         {
             id: 1,
             name: 'Throwback Hip Bag',
@@ -48,7 +49,7 @@ export default function Navbar() {
             imageSrc: 'https://tailwindui.com/plus/img/ecommerce-images/shopping-cart-page-04-product-02.jpg',
             imageAlt:'Front of satchel with blue canvas body, black straps and handle, drawstring top, and front zipper pouch.',
         },
-    ]
+    ] */
 
     const handleMenuToggle = () => {
         setIsMenuOpen(!isMenuOpen);
@@ -84,7 +85,7 @@ export default function Navbar() {
     return (
         <nav className="flex items-center justify-between bg-black py-3 px-6">
             <div>
-                <img src="logo.webp" alt="LOGO WEB" className="w-24" />
+                <Image src={"logo.webp"} alt="FotoLogo" className="w-24"/>
             </div>
             <ul className="lg:flex md:flex sm:flex hidden gap-8 text-white text-lg">
                 <li>
@@ -155,7 +156,7 @@ export default function Navbar() {
                                 </button>
                             </div>
                             <div className="absolute top-2 left-2 p-2 bg-black rounded-xl">
-                                <img src="logo.webp" alt="LOGO WEB" className="w-20" />
+                                <Image src={"logo.webp"} alt="FotoLogo" className="w-20"/>
                             </div>
                             <p className="text-black text-xl">Carrito</p>
                         </div>
@@ -209,7 +210,7 @@ export default function Navbar() {
                                 </button>
                             </div>
                             <div className="absolute top-2 left-2 p-2 bg-black rounded-xl">
-                                <img src="logo.webp" alt="LOGO WEB" className="w-20" />
+                            <Image src={"logo.webp"} alt="FotoLogo" className="w-20"/>
                             </div>
                             <p className="text-black text-xl">Carrito</p>
                         </div>
@@ -254,7 +255,7 @@ export default function Navbar() {
                             </button>
                         </div>
                         <div className="absolute top-2 left-2 p-2 bg-black rounded-xl">
-                                <img src="logo.webp" alt="LOGO WEB" className="w-20" />
+                            <Image src={"logo.webp"} alt="FotoLogo" className="w-20"/>
                         </div>
                         
                         <ul className="flex flex-col gap-4 text-black text-lg p-4 mt-20">
