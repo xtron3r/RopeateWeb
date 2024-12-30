@@ -14,10 +14,11 @@ import dayjs from "dayjs";
 import {Popover, PopoverButton, PopoverPanel} from '@headlessui/react'
 import Image from "next/image";
 
+import Carrito from "../Carrito/page"
+
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isNavOpen, setIsNavOpen] = useState(false);
-    const [isCarritoOpen, setIsCarritoOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement | null>(null);
     const date = new Date;
     const FormatoFecha = dayjs(date).format('YYYY');
@@ -28,29 +29,6 @@ export default function Navbar() {
         { name: 'X (Ex Twitter)', description: 'Siguenos en twitter', href: '#', icon: FaXTwitter },
     ]
 
-    /* const Carrito = [
-        {
-            id: 1,
-            name: 'Throwback Hip Bag',
-            href: '#',
-            color: 'Salmon',
-            price: '$90.00',
-            quantity: 1,
-            imageSrc: 'https://tailwindui.com/plus/img/ecommerce-images/shopping-cart-page-04-product-01.jpg',
-            imageAlt: 'Salmon orange fabric pouch with match zipper, gray zipper pull, and adjustable hip belt.',
-        },
-        {
-            id: 2,
-            name: 'Medium Stuff Satchel',
-            href: '#',
-            color: 'Blue',
-            price: '$32.00',
-            quantity: 1,
-            imageSrc: 'https://tailwindui.com/plus/img/ecommerce-images/shopping-cart-page-04-product-02.jpg',
-            imageAlt:'Front of satchel with blue canvas body, black straps and handle, drawstring top, and front zipper pouch.',
-        },
-    ] */
-
     const handleMenuToggle = () => {
         setIsMenuOpen(!isMenuOpen);
     };
@@ -58,10 +36,6 @@ export default function Navbar() {
     const handleNavToggle = () => {
         setIsNavOpen(!isNavOpen);
     };
-    const handleCartToggle = () => {
-        setIsCarritoOpen(!isCarritoOpen); 
-    };
-
 
     const handleClickOutside = (event: MouseEvent) => {
         if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -130,38 +104,7 @@ export default function Navbar() {
                 </li>
             </ul>
             <div className="lg:flex md:flex sm:flex hidden items-center gap-4 text-white">
-                <div>
-                    <FaCartShopping onClick={handleCartToggle} className="text-xl" />
-                    <span className="absolute top-2 px-1 ml-3 text-xs font-semibold bg-white rounded-full text-black">
-                        {0}
-                    </span>
-                    <div
-                        className={`fixed inset-0 z-40 flex transition-transform duration-300 ${
-                            isCarritoOpen ? "translate-x-0" : "translate-x-full"
-                        }`}
-                    >
-                        {/* Fondo oscuro (overlay) */}
-                        {isCarritoOpen && (
-                            <div className="fixed inset-0 bg-black bg-opacity-50 transition-opacity duration-300" onClick={handleCartToggle} aria-hidden="true"></div>
-                        )}
-
-                        {/* Sidebar */}
-                        <div className={`fixed top-0 right-0 h-full bg-white shadow-lg text-center transition-transform duration-300 ${
-                            isCarritoOpen ? "translate-x-0" : "translate-x-full"}`}
-                            style={{ width: "80%" }}
-                        >
-                            <div className="flex justify-end">
-                                <button className="p-4 text-black" onClick={handleCartToggle}>
-                                    <RiCloseCircleFill className="size-8" />
-                                </button>
-                            </div>
-                            <div className="absolute top-2 left-2 p-2 bg-black rounded-xl">
-                                <Image src={"/logo.webp"} width={500} height={500} alt="FotoLogo" className="w-20"/>
-                            </div>
-                            <p className="text-black text-xl">Carrito</p>
-                        </div>
-                    </div>
-                </div>
+                <Carrito/>
                 <div className="relative ml-3" ref={menuRef}>
                     <div>
                         <button type="button" onClick={handleMenuToggle} className="relative flex max-w-xs items-center rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800" id="user-btn" aria-expanded={isMenuOpen} aria-haspopup="true">
@@ -183,39 +126,7 @@ export default function Navbar() {
             </div>
             {/* MOBILE MENU */}
             <div className="lg:hidden md:hidden sm:hidden flex items-center gap-4">
-                <div>
-                    <FaCartShopping onClick={handleCartToggle} className="text-xl" />
-                    <span className="absolute top-2 px-1 ml-3 text-xs font-semibold bg-white rounded-full text-black">
-                        {0}
-                    </span>
-                    <div
-                    className={`fixed inset-0 z-40 flex transition-transform duration-300 ${
-                        isCarritoOpen ? "translate-x-0" : "translate-x-full"
-                    }`}
-                    >
-                        {/* Fondo oscuro (overlay) */}
-                        {isCarritoOpen && (
-                            <div className="fixed inset-0 bg-black bg-opacity-50 transition-opacity duration-300" onClick={handleCartToggle} aria-hidden="true"></div>
-                        )}
-                        {/* Sidebar */}
-                        <div
-                            className={`fixed top-0 right-0 h-full bg-white shadow-lg text-center transition-transform duration-300 ${
-                            isCarritoOpen ? "translate-x-0" : "translate-x-full"
-                            }`}
-                            style={{ width: "80%" }}
-                        >
-                            <div className="flex justify-end">
-                                <button className="p-4 text-black" onClick={handleCartToggle}>
-                                    <RiCloseCircleFill className="size-8" />
-                                </button>
-                            </div>
-                            <div className="absolute top-2 left-2 p-2 bg-black rounded-xl">
-                            <Image src={"/logo.webp"} width={500} height={500} alt="FotoLogo" className="w-20"/>
-                            </div>
-                            <p className="text-black text-xl">Carrito</p>
-                        </div>
-                    </div>
-                </div>
+                <Carrito/>
                 <div className="relative ml-2" ref={menuRef}>
                     <div>
                         <button type="button" onClick={handleMenuToggle} className="relative flex max-w-xs items-center rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800" id="user-btn" aria-expanded={isMenuOpen} aria-haspopup="true">
@@ -249,31 +160,31 @@ export default function Navbar() {
 
                     {/* Sidebar */}
                     <div className="fixed top-0 right-0 h-full w-64 bg-white shadow-lg  text-center">
-                        <div className="flex justify-end">
-                            <button className="p-4 text-black" onClick={handleNavToggle}>
+                        <div className="flex absolute z-10 right-0 -top-1">
+                            <button className="p-4 text-white" onClick={handleNavToggle}>
                             <RiCloseCircleFill className="size-8" />
                             </button>
                         </div>
-                        <div className="absolute top-2 left-2 p-2 bg-black rounded-xl">
+                        <div className="absolute top-0 flex justify-center p-2 bg-black w-full">
                             <Image src={"/logo.webp"} width={500} height={500}  alt="FotoLogo" className="w-20"/>
                         </div>
                         
                         <ul className="flex flex-col gap-4 text-black text-lg p-4 mt-20">
-                            <li className="bg-black rounded-2xl text-white p-2">
+                            <li className=" text-black p-2">
                                 <Link href="/">Home</Link>
                             </li>
-                            <li className="bg-black rounded-2xl text-white p-2">
+                            <li className=" text-black p-2">
                                 <Link href="/productos">Catálogo</Link>
                             </li>
-                            <li className="bg-black rounded-2xl text-white p-2">
+                            <li className=" text-black p-2">
                                 <Link href="/contacto">Contacto</Link>
                             </li>
-                            <li className="bg-black rounded-2xl text-white p-2">
+                            <li className=" text-black p-2">
                                 <Link href="/nosotros">Nosotros</Link>
                             </li>
                         </ul>
                         <ul className="flex flex-col items-center gap-4 text-black text-lg p-4 mt-8">
-                            <li className="bg-black rounded-2xl text-white p-2 w-full">
+                            <li className=" text-black p-2 border-b-2 border-black">
                                 <p>Redes Sociales</p>
                             </li>
                             <li className="rounded-2xl flex justify-evenly text-white p-2 w-full">
