@@ -79,8 +79,12 @@ export default function Carri(){
 
     return (
         <div>
-            <FaCartShopping onClick={handleCartToggle} className="text-xl" />
-            <span className="absolute top-2 px-1 ml-3 text-xs font-semibold bg-white rounded-full text-black">
+            <div>
+                <button type="button" onClick={handleCartToggle} className="relative flex max-w-xs items-center rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800" id="user-btn" aria-expanded={isCarritoOpen} aria-haspopup="true">
+                    <FaCartShopping className="text-xl" />
+                </button>
+            </div>
+            <span className="absolute top-2.5 px-1 ml-4 text-xs font-semibold bg-white rounded-full text-black">
                 {0}
             </span>
             <div className={`fixed inset-0 z-40 flex transition-transform duration-300 ${

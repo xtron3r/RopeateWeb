@@ -1,6 +1,5 @@
 "use client";
 
-import { FaCartShopping } from "react-icons/fa6";
 import { FaUserAlt } from "react-icons/fa";
 import { TiThMenu } from "react-icons/ti";
 import { FaInstagram } from "react-icons/fa";
@@ -62,23 +61,32 @@ export default function Navbar() {
                 <Image src={"/logo.webp"} width={500} height={500} alt="FotoLogo" className="w-24"/>
             </div>
             <ul className="lg:flex md:flex sm:flex hidden gap-8 text-white text-lg">
-                <li>
-                    <Link href="/">Home</Link>
+                <li className="relative group">
+                    <Link href="/" className="hover:transition-colors">
+                        Home
+                    </Link>
+                    <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full active:border-white"></span>
                 </li>
-                <li>
-                    <Link href="/productos">Catálogo</Link>
+                <li className="relative group">
+                    <Link href="/productos">
+                        Catálogo
+                    </Link>
+                    <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full active:border-white"></span>
                 </li>
-                <li>
-                    <Link href="/nosotros">Nosotros</Link>
+                <li className="relative group">
+                    <Link href="/nosotros">
+                        Nosotros
+                    </Link>
+                    <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full active:border-white"></span>
                 </li>
-                <li>
+                <li className="relative group">
                     <Popover className="relative">
                         <PopoverButton className="flex items-center gap-x-1">
                             Redes <FaChevronDown aria-hidden="true" className="size-5 flex-none text-white" />
                         </PopoverButton>
                         <PopoverPanel
                             transition
-                            className="absolute -left-8 top-full z-10 mt-3 w-screen max-w-md overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-gray-900/5 transition data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 data-[enter]:ease-out data-[leave]:ease-in"
+                            className="absolute -left-[21rem] top-full z-10 mt-3 w-screen max-w-md overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-gray-900/5 transition data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 data-[enter]:ease-out data-[leave]:ease-in"
                             >
                             <div className="p-4">
                                 {redes.map((item) => (
@@ -101,6 +109,7 @@ export default function Navbar() {
                             </div>
                         </PopoverPanel>
                     </Popover>
+                    <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full active:border-white"></span>
                 </li>
             </ul>
             <div className="lg:flex md:flex sm:flex hidden items-center gap-4 text-white">
